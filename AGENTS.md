@@ -312,3 +312,9 @@ PostgreSQL tables use `FORCE ROW LEVEL SECURITY`. All queries on RLS-protected t
 - **Cross-org tasks** (iterating all users): Query the `users` table first (NOT RLS-protected), then iterate per-org setting RLS context before querying RLS tables.
 - **RLS-protected tables**: incidents, chat_sessions, user_tokens, user_connections, postmortems, llm_usage_tracking, incident_alerts, incident_lifecycle_events, connected_repos, execution_steps, and all monitoring event tables (datadog_events, grafana_alerts, etc.)
 - **NOT RLS-protected**: users, incident_thoughts, incident_suggestions (CASCADE delete from incidents)
+
+## Disk space (the maintainer's laptop is low on disk)
+Applies to agents running on the maintainer's laptop (not cloud VMs). After your work is done, clean up automatically what is not needed later:
+- Remove your git worktree once merged or abandoned (`git worktree remove`), and its `node_modules`, build/test caches from your run, Docker images/containers/volumes you created, and temp files.
+- Keep uncommitted or unpushed work, other sessions' worktrees, and caches other active sessions share. Never delete what you did not create. If unsure, ask.
+- Check `df -h /home` before big installs or builds; clean first if space is tight.
